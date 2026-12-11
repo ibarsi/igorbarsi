@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 
 import heroTerminal from '../assets/hero-terminal.png';
 import RecentBlogPosts from '../components/RecentBlogPosts/index.astro';
-import { getSelectedRepositories } from '../data/github';
+import { contributions } from '../data/contributions';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import styles from './index.module.css';
 import { buildPageTitle } from '../utils.js';
@@ -14,7 +14,6 @@ const description =
 
 const posts = await getCollection('blog');
 posts.sort((a, b) => (a.data.date < b.data.date ? 1 : -1));
-const repositories = getSelectedRepositories();
 ---
 
 <BaseLayout title={title} description={description}>
@@ -80,31 +79,30 @@ const repositories = getSelectedRepositories();
         </div>
         <ol class={styles.contributionList}>
           {
-            repositories.map((repository, index) => (
+            contributions.map((contribution, index) => (
               <li class={styles.contributionRow}>
                 <p class={styles.contributionIndex}>
                   {String(index + 1).padStart(2, '0')}
                 </p>
                 <div class={styles.contributionMain}>
                   <p class={styles.contributionLabel}>Contributed to</p>
-                  <h3 class={styles.contributionTitle}>{repository.name}</h3>
+                  <h3 class={styles.contributionTitle}>{contribution.name}</h3>
                   <p class={styles.contributionCopy}>
-                    {repository.description}
+                    {contribution.description}
                   </p>
                 </div>
                 <div class={styles.contributionMeta}>
-                  <p>{repository.category}</p>
+                  <p>{contribution.category}</p>
                   <p>
-                    {repository.language ?? 'Open source'} · Updated{' '}
-                    {repository.updatedLabel}
+                    {contribution.language} · Merged {contribution.mergedLabel}
                   </p>
                   <a
                     class={styles.contributionLink}
-                    href={repository.url}
+                    href={contribution.url}
                     rel="noreferrer"
                     target="_blank"
                   >
-                    View on GitHub <span aria-hidden="true">↗</span>
+                    View pull request <span aria-hidden="true">↗</span>
                   </a>
                 </div>
               </li>
