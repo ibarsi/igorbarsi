@@ -1,4 +1,3 @@
-/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V4 · macrostructure: Editorial Sequence · tone: warm technical precision · anchor hue: kiln orange · enrichment: Tier-C static terminal workstation render */
 .page {
   overflow: clip;
   margin-bottom: calc((var(--space-3xl) - var(--space-md)) * -1);
@@ -89,7 +88,7 @@
   bottom: 0.1em;
   left: 0;
   height: 2px;
-  background: var(--color-accent);
+  background: var(--color-accent-2);
   content: '';
   transform: scaleX(0);
   transform-origin: left center;
@@ -140,6 +139,7 @@
   transform: translateY(-1px);
   background: var(--color-accent-deep);
   border-color: var(--color-accent-deep);
+  color: var(--color-accent-ink);
 }
 .primaryAction:active {
   transform: translateY(1px);
@@ -197,7 +197,7 @@
   letter-spacing: -0.035em;
 }
 .railLabel {
-  color: var(--color-accent);
+  color: var(--color-accent-2);
 }
 
 .writingBand {

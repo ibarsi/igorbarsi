@@ -1,4 +1,3 @@
-/* Hallmark · macrostructure: Ecosystem Index · tone: precise technical · anchor hue: cobalt */
 .list {
   display: flex;
   flex-wrap: wrap;
@@ -30,6 +29,10 @@
 }
 .linkActive {
   background: var(--color-ink);
+  color: var(--color-paper);
+}
+.linkActive:hover {
+  background: var(--color-accent);
   color: var(--color-paper);
 }
 .linkInverse {

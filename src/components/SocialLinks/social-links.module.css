@@ -30,11 +30,8 @@
   width: 1.1rem;
   height: 1.1rem;
   object-fit: contain;
-  opacity: 0.82;
-  filter: none;
-  transition:
-    opacity var(--dur-fast) var(--ease-out),
-    transform var(--dur-fast) var(--ease-out);
+  filter: brightness(0) invert(1);
+  transition: transform var(--dur-fast) var(--ease-out);
 }
 
 .listItem a:hover {
@@ -42,17 +39,8 @@
   text-decoration: none;
 }
 
-.listItem a:hover .icon {
-  opacity: 1;
-}
-
 .listItem a:focus-visible {
   border-color: var(--color-accent);
-}
-
-.listItem a:focus-visible .icon,
-.listItem a:active .icon {
-  opacity: 1;
 }
 
 .listItem a:active .icon {

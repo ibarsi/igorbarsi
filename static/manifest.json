@@ -20,7 +20,7 @@
             "purpose": "any maskable"
         }
     ],
-    "theme_color": "#fffaf2",
-    "background_color": "#fffaf2",
+    "theme_color": "#1e1e2e",
+    "background_color": "#1e1e2e",
     "display": "standalone"
 }
