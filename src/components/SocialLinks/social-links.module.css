@@ -30,8 +30,11 @@
   width: 1.1rem;
   height: 1.1rem;
   object-fit: contain;
-  filter: brightness(0) invert(1);
-  transition: transform var(--dur-fast) var(--ease-out);
+  opacity: var(--social-icon-opacity, 0.82);
+  filter: var(--social-icon-filter, none);
+  transition:
+    opacity var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
 }
 
 .listItem a:hover {
@@ -45,4 +48,22 @@
 
 .listItem a:active .icon {
   transform: translateY(1px);
+}
+
+.listItem a:hover .icon,
+.listItem a:focus-visible .icon,
+.listItem a:active .icon {
+  opacity: 1;
+}
+
+:global(:root[data-theme='dark']) .icon {
+  --social-icon-filter: brightness(0) invert(1);
+  --social-icon-opacity: 1;
+}
+
+@media (prefers-color-scheme: dark) {
+  :global(:root:not([data-theme])) .icon {
+    --social-icon-filter: brightness(0) invert(1);
+    --social-icon-opacity: 1;
+  }
 }

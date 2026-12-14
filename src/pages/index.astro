@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 
+import heroTerminalLight from '../assets/hero-terminal-light.webp';
 import heroTerminal from '../assets/hero-terminal.webp';
 import RecentBlogPosts from '../components/RecentBlogPosts/index.astro';
 import { contributions } from '../data/contributions';
@@ -40,9 +41,14 @@ posts.sort((a, b) => (a.data.date < b.data.date ? 1 : -1));
       </div>
       <figure class={styles.signalField}>
         <img
+          src={heroTerminalLight.src}
+          alt="An ivory desktop computer with a terminal screen and keyboard"
+          class:list={[styles.terminalRender, 'theme-light-only']}
+        />
+        <img
           src={heroTerminal.src}
           alt="An ivory desktop computer with a terminal screen and keyboard"
-          class={styles.terminalRender}
+          class:list={[styles.terminalRender, 'theme-dark-only']}
         />
       </figure>
     </section>

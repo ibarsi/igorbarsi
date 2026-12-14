@@ -75,7 +75,68 @@ const jsonLd = JSON.stringify(siteStructuredData).replace(/</g, '\\u003c');
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
     <meta name="msapplication-config" content="/browserconfig.xml" />
-    <meta name="theme-color" content="#1e1e2e" />
+    <meta
+      name="theme-color"
+      content="#fffaf2"
+      media="(prefers-color-scheme: light)"
+      data-theme="light"
+    />
+    <meta
+      name="theme-color"
+      content="#1e1e2e"
+      media="(prefers-color-scheme: dark)"
+      data-theme="dark"
+    />
+    <script is:inline>
+      const themeRoot = document.documentElement;
+      const themeStorageKey = 'igorbarsi-theme';
+      const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+      const themeColors = document.querySelectorAll('meta[name="theme-color"]');
+
+      function applyTheme(theme) {
+        themeRoot.dataset.theme = theme;
+        for (const meta of themeColors) {
+          const matchesTheme = meta.dataset.theme === theme;
+          meta.media = matchesTheme ? 'all' : 'not all';
+        }
+      }
+
+      try {
+        const savedTheme = localStorage.getItem(themeStorageKey);
+        if (savedTheme === 'light' || savedTheme === 'dark') {
+          applyTheme(savedTheme);
+        }
+      } catch {
+        // The theme still works when browser storage is unavailable.
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        const toggle = document.querySelector('[data-theme-toggle]');
+        const currentTheme = () =>
+          themeRoot.dataset.theme || (systemDark.matches ? 'dark' : 'light');
+        const updateToggle = () => {
+          toggle.setAttribute(
+            'aria-pressed',
+            String(currentTheme() === 'light')
+          );
+        };
+
+        updateToggle();
+        toggle.hidden = false;
+        systemDark.addEventListener('change', updateToggle);
+
+        toggle.addEventListener('click', () => {
+          const theme = currentTheme() === 'light' ? 'dark' : 'light';
+          applyTheme(theme);
+          updateToggle();
+          try {
+            localStorage.setItem(themeStorageKey, theme);
+          } catch {
+            // Keep the chosen theme for the current page.
+          }
+        });
+      });
+    </script>
     <meta name="description" content={description} />
     <meta name="author" content={SITE_TITLE} />
     <meta name="robots" content={robots} />

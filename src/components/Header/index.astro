@@ -13,10 +13,16 @@ const { pathname = '/' } = Astro.props;
   <div class={styles.container}>
     <a href="/" class={styles.brand}>
       <img
+        src="/favicon-light.svg"
+        alt=""
+        aria-hidden="true"
+        class:list={[styles.brandMark, 'theme-light-only']}
+      />
+      <img
         src="/favicon.svg"
         alt=""
         aria-hidden="true"
-        class={styles.brandMark}
+        class:list={[styles.brandMark, 'theme-dark-only']}
       />
       <span class={styles.brandName}>Igor Barsi</span>
     </a>
@@ -24,5 +30,30 @@ const { pathname = '/' } = Astro.props;
     <nav class={styles.navigation} aria-label="Primary">
       <Navigation pathname={pathname} />
     </nav>
+    <button
+      class={styles.themeToggle}
+      type="button"
+      aria-label="Light theme"
+      aria-pressed="false"
+      title="Light theme"
+      data-theme-toggle
+      hidden
+    >
+      <svg
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.6"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <circle cx="12" cy="12" r="4"></circle>
+        <path
+          d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"
+        ></path>
+      </svg>
+    </button>
   </div>
 </header>

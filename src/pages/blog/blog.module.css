@@ -15,7 +15,7 @@
   font-weight: 500;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--color-accent-3);
+  color: light-dark(var(--color-accent-text), var(--color-accent-3));
 }
 .title {
   margin: 0 0 var(--space-lg);
