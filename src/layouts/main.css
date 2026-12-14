@@ -131,3 +131,20 @@ hr {
   outline: 3px solid var(--color-focus);
   outline-offset: 3px;
 }
+
+:root[data-theme='dark'] .theme-light-only,
+:root[data-theme='light'] .theme-dark-only {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .theme-light-only {
+    display: none;
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) .theme-dark-only {
+    display: none;
+  }
+}

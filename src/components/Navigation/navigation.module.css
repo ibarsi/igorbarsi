@@ -24,7 +24,7 @@
     color var(--dur-fast) var(--ease-out);
 }
 .link:hover {
-  color: var(--color-accent);
+  color: var(--color-accent-text);
   text-decoration: none;
 }
 .linkActive {
@@ -32,7 +32,7 @@
   color: var(--color-paper);
 }
 .linkActive:hover {
-  background: var(--color-accent);
+  background: var(--color-button);
   color: var(--color-paper);
 }
 .linkInverse {

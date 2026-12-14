@@ -1,36 +1,53 @@
 :root {
-  color-scheme: dark;
-  --color-paper: #1e1e2e;
-  --color-paper-2: #262637;
-  --color-paper-3: #313244;
-  --color-ink: #cdd6f4;
-  --color-ink-muted: #bac2de;
-  --color-line: #585b70;
-  --color-accent: #cba6f7;
-  --color-accent-deep: #b4befe;
-  --color-accent-ink: var(--color-paper);
-  --color-accent-cast: #00000050;
-  --color-accent-2: var(--color-accent-deep);
-  --color-accent-3: var(--color-accent);
+  color-scheme: light dark;
+  --color-paper: light-dark(oklch(98.4% 0.013 85), #1e1e2e);
+  --color-paper-2: light-dark(oklch(96% 0.02 85), #262637);
+  --color-paper-3: light-dark(oklch(92.5% 0.03 85), #313244);
+  --color-ink: light-dark(oklch(24% 0.015 55), #cdd6f4);
+  --color-ink-muted: light-dark(oklch(42% 0.018 55), #bac2de);
+  --color-line: light-dark(oklch(84% 0.024 82), #585b70);
+  --color-accent: light-dark(oklch(60% 0.155 47), #cba6f7);
+  --color-accent-deep: light-dark(oklch(47% 0.13 45), #b4befe);
+  --color-accent-ink: light-dark(oklch(99% 0.01 85), #1e1e2e);
+  --color-accent-cast: light-dark(oklch(24% 0.015 55 / 0.08), #00000050);
+  --color-accent-text: light-dark(
+    var(--color-accent-deep),
+    var(--color-accent)
+  );
+  --color-button: light-dark(var(--color-accent-deep), var(--color-accent));
+  --color-accent-2: light-dark(oklch(80% 0.08 75), var(--color-accent-deep));
+  --color-accent-3: light-dark(oklch(91% 0.035 78), var(--color-accent));
   --color-mint: var(--color-paper-2);
   --color-lavender: var(--color-paper-3);
   --color-focus: var(--color-accent);
-  --color-card-pear: var(--color-paper-2);
-  --color-card-pear-hover: var(--color-card-cyan-hover);
-  --color-card-cyan: var(--color-paper-2);
-  --color-card-cyan-hover: var(--color-paper-3);
-  --color-card-coral: var(--color-paper-2);
-  --color-card-coral-hover: var(--color-card-cyan-hover);
-  --color-shadow: #00000038;
+  --color-card-pear: light-dark(oklch(97.2% 0.018 92), var(--color-paper-2));
+  --color-card-pear-hover: light-dark(
+    oklch(94.5% 0.03 92),
+    var(--color-card-cyan-hover)
+  );
+  --color-card-cyan: light-dark(oklch(97.2% 0.012 205), var(--color-paper-2));
+  --color-card-cyan-hover: light-dark(
+    oklch(94.5% 0.024 205),
+    var(--color-paper-3)
+  );
+  --color-card-coral: light-dark(oklch(97.2% 0.018 42), var(--color-paper-2));
+  --color-card-coral-hover: light-dark(
+    oklch(94.5% 0.032 42),
+    var(--color-card-cyan-hover)
+  );
+  --color-shadow: light-dark(oklch(24% 0.015 55 / 0.06), #00000038);
   --color-bg: var(--color-paper);
   --color-surface: var(--color-paper-2);
   --color-surface-raised: var(--color-paper-3);
   --color-text: var(--color-ink);
   --color-text-secondary: var(--color-ink-muted);
   --color-accent-hover: var(--color-accent-deep);
-  --color-accent-dim: color-mix(in srgb, var(--color-accent) 55%, transparent);
+  --color-accent-dim: light-dark(
+    oklch(60% 0.155 47 / 0.18),
+    color-mix(in srgb, var(--color-accent) 55%, transparent)
+  );
   --color-border: var(--color-line);
-  --color-border-hover: var(--color-accent);
+  --color-border-hover: light-dark(oklch(60% 0.08 47), var(--color-accent));
   --font-display: 'Space Grotesk', ui-sans-serif, sans-serif;
   --font-body: 'Inter', ui-sans-serif, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
@@ -64,4 +81,12 @@
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in: cubic-bezier(0.7, 0, 0.84, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
 }

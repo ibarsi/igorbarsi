@@ -24,7 +24,7 @@
 }
 
 .backLink:hover {
-  color: var(--color-accent);
+  color: var(--color-accent-text);
 }
 
 .header-headline {
@@ -92,7 +92,7 @@
 }
 
 .markdown a:hover {
-  text-decoration-color: var(--color-accent);
+  text-decoration-color: var(--color-accent-text);
 }
 
 .markdown strong {
