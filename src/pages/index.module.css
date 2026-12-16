@@ -28,8 +28,7 @@
 .heroCopy > .kicker,
 .heroCopy > .headline,
 .heroCopy > .summary,
-.heroCopy > .heroActions,
-.signalField {
+.heroCopy > .heroActions {
   animation: hero-arrive var(--dur-long) var(--ease-out) both;
 }
 
@@ -47,11 +46,6 @@
 
 .heroCopy > .heroActions {
   animation-delay: 180ms;
-}
-
-.signalField {
-  animation-name: terminal-arrive;
-  animation-delay: 120ms;
 }
 
 .kicker,
@@ -166,12 +160,15 @@
 }
 
 .signalField {
+  --terminal-width: clamp(22rem, 46vw, 43rem);
+
   position: absolute;
   right: clamp(-7rem, -3vw, -2rem);
-  bottom: clamp(-5rem, -2vw, -1rem);
-  width: clamp(22rem, 46vw, 43rem);
+  bottom: calc(clamp(-5rem, -2vw, -1rem) + var(--terminal-width) / 6);
+  width: var(--terminal-width);
   margin: 0;
-  aspect-ratio: 1;
+  aspect-ratio: 3 / 2;
+  container-type: inline-size;
 }
 
 .terminalRender {
@@ -181,6 +178,60 @@
   object-fit: contain;
   filter: saturate(0.92) contrast(1.02);
   transform: scaleX(-1);
+}
+
+.terminalScreen {
+  --phosphor: light-dark(#ffd18b, var(--color-accent));
+
+  position: absolute;
+  top: 16.1%;
+  left: 37.8%;
+  display: grid;
+  width: 23.4%;
+  height: 32.1%;
+  place-items: center;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 16% 13% 11% 17% / 13% 11% 13% 14%;
+  background: radial-gradient(ellipse at 38% 22%, #303033, #1c1c21 76%);
+  color: var(--phosphor);
+  transform: skew(-5deg, 9deg);
+}
+
+.terminalScreen::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center,
+    color-mix(in srgb, var(--phosphor) 25%, transparent),
+    transparent 85%
+  );
+  opacity: var(--terminal-light, 1);
+  content: '';
+}
+
+.terminalCommand {
+  position: relative;
+  font: 600 3.2cqi / 1 var(--font-mono);
+  white-space: nowrap;
+  text-shadow: 0 0 0.35em currentColor;
+}
+
+.terminalCommand > span {
+  display: block;
+  clip-path: inset(-0.4em var(--terminal-text-inset, 0%) -0.4em -0.4em);
+}
+
+.terminalCommand::after {
+  position: absolute;
+  top: 0.05em;
+  left: calc(100% - var(--terminal-text-inset, 0%) + 0.1em);
+  width: 0.45em;
+  height: 0.9em;
+  background: currentColor;
+  opacity: calc(var(--terminal-light, 1) * 0.7);
+  content: '';
 }
 
 .rail {
@@ -345,18 +396,6 @@
   }
 }
 
-@keyframes terminal-arrive {
-  from {
-    opacity: 0;
-    transform: translateY(0.5rem) scale(0.98);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
 @keyframes underline-draw {
   to {
     transform: scaleX(1);
@@ -394,19 +433,34 @@
   }
 }
 
-@media (max-width: 36rem) {
-  .signalField {
-    right: -7.5rem;
-    bottom: -2.5rem;
-    width: clamp(17rem, 82vw, 23rem);
-    opacity: 0.7;
+@media (width > 55rem) {
+  .summary {
+    max-width: min(42rem, 52vw);
   }
+}
+
+@media (max-width: 55rem) {
+  .hero {
+    gap: var(--space-xl);
+    padding-bottom: var(--space-xl);
+  }
+
+  .signalField {
+    position: relative;
+    inset: auto;
+    justify-self: center;
+    width: min(100%, 32rem);
+  }
+}
+
+@media (max-width: 36rem) {
+  .heroActions {
+    gap: var(--space-sm);
+  }
+
   .railHeader {
     align-items: flex-start;
     flex-direction: column;
-  }
-  .heroActions {
-    padding-right: 4rem;
   }
 }
 
@@ -415,7 +469,6 @@
   .heroCopy > .headline,
   .heroCopy > .summary,
   .heroCopy > .heroActions,
-  .signalField,
   .headlineHighlight::after {
     animation-name: reveal-reduced;
     animation-duration: 150ms;
@@ -440,7 +493,6 @@
   .primaryAction,
   .secondaryAction,
   .allPosts,
-  .signalField,
   .contributionLink,
   .contributionTitle,
   .contributionLink span {

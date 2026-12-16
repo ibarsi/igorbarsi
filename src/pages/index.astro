@@ -20,7 +20,7 @@ posts.sort((a, b) => (a.data.date < b.data.date ? 1 : -1));
 <BaseLayout title={title} description={description}>
   <div class={styles.page}>
     <section class={`${styles.hero} ${styles.shell}`}>
-      <div class={styles.heroCopy}>
+      <div class={styles.heroCopy} data-hero-copy>
         <p class={styles.kicker}>Igor Barsi · software engineer</p>
         <h1 class={styles.headline}>
           Better systems, <span class={styles.headlineHighlight}
@@ -39,17 +39,26 @@ posts.sort((a, b) => (a.data.date < b.data.date ? 1 : -1));
           >
         </div>
       </div>
-      <figure class={styles.signalField}>
+      <figure class={styles.signalField} data-terminal>
         <img
           src={heroTerminalLight.src}
+          width={heroTerminalLight.width}
+          height={heroTerminalLight.height}
           alt="An ivory desktop computer with a terminal screen and keyboard"
           class:list={[styles.terminalRender, 'theme-light-only']}
         />
         <img
           src={heroTerminal.src}
+          width={heroTerminal.width}
+          height={heroTerminal.height}
           alt="An ivory desktop computer with a terminal screen and keyboard"
           class:list={[styles.terminalRender, 'theme-dark-only']}
         />
+        <div class={styles.terminalScreen} aria-hidden="true">
+          <span class={styles.terminalCommand}>
+            <span data-terminal-command>~/writing</span>
+          </span>
+        </div>
       </figure>
     </section>
 
@@ -119,3 +128,62 @@ posts.sort((a, b) => (a.data.date < b.data.date ? 1 : -1));
     </section>
   </div>
 </BaseLayout>
+
+<script>
+  const terminal = document.querySelector<HTMLElement>('[data-terminal]');
+  const heroCopy = document.querySelector<HTMLElement>('[data-hero-copy]');
+  const command = terminal?.querySelector('[data-terminal-command]');
+
+  if (terminal && heroCopy && command?.textContent) {
+    const figure = terminal;
+    const copy = heroCopy;
+    const characterCount = command.textContent.trim().length;
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    let frame = 0;
+
+    function updateScreen() {
+      frame = 0;
+      const viewportHeight = window.innerHeight;
+      const figureTop = figure.getBoundingClientRect().top;
+      const copyTop = copy.getBoundingClientRect().top;
+      const distance = Math.max(100, viewportHeight * 0.22);
+      const travelled = Math.min(
+        viewportHeight * 0.16 - copyTop,
+        viewportHeight * 0.78 - figureTop
+      );
+      const progress = Math.max(0, Math.min(1, travelled / distance));
+      const characters = Math.floor(
+        characterCount * Math.max(0, (progress - 0.2) / 0.8)
+      );
+
+      figure.style.setProperty('--terminal-light', String(progress));
+      figure.style.setProperty(
+        '--terminal-text-inset',
+        `${(1 - characters / characterCount) * 100}%`
+      );
+    }
+
+    function scheduleUpdate() {
+      if (!frame) frame = requestAnimationFrame(updateScreen);
+    }
+
+    function syncMotion() {
+      if (reducedMotion.matches) {
+        window.removeEventListener('scroll', scheduleUpdate);
+        window.removeEventListener('resize', scheduleUpdate);
+        cancelAnimationFrame(frame);
+        frame = 0;
+        figure.style.removeProperty('--terminal-light');
+        figure.style.removeProperty('--terminal-text-inset');
+        return;
+      }
+
+      window.addEventListener('scroll', scheduleUpdate, { passive: true });
+      window.addEventListener('resize', scheduleUpdate);
+      updateScreen();
+    }
+
+    reducedMotion.addEventListener('change', syncMotion);
+    syncMotion();
+  }
+</script>
